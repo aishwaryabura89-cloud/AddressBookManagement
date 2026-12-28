@@ -71,4 +71,20 @@ public class AddressBook {
 
         System.out.println("\nContact not found!");
     }
+    // Delete an existing contact using person's name
+    public void deleteContact(String firstName, String lastName) {
+
+        for (ContactPerson contact : contacts) {
+
+            if (contact.getFirstName().equalsIgnoreCase(firstName)
+                    && contact.getLastName().equalsIgnoreCase(lastName)) {
+
+                contacts.remove(contact);
+                System.out.println("\nContact deleted successfully!");
+                return;
+            }
+        }
+
+        System.out.println("\nContact not found!");
+    }
 }

@@ -10,13 +10,14 @@ public class AddressBookMain {
 
         System.out.println("Welcome to Address Book Management System");
 
-        int choice;
+        int choice = -1;
 
         do {
             System.out.println("\n----- Address Book Menu -----");
             System.out.println("1. Add Contact");
             System.out.println("2. Edit Contact");
             System.out.println("3. Display Contacts");
+            System.out.println("4. Delete Contact");
             System.out.println("0. Exit");
 
             System.out.print("Enter your choice: ");
@@ -77,6 +78,18 @@ public class AddressBookMain {
 
                 case 3:
                     addressBook.displayContacts();
+                    break;
+
+                case 4:
+                    System.out.print("Enter First Name to Delete: ");
+                    String deleteFirstName = scanner.nextLine();
+
+                    System.out.print("Enter Last Name to Delete: ");
+                    String deleteLastName = scanner.nextLine();
+
+                    addressBook.deleteContact(
+                            deleteFirstName, deleteLastName
+                    );
                     break;
 
                 case 0:
