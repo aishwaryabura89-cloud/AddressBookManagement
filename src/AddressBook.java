@@ -1,5 +1,6 @@
 
 import java.util.ArrayList;
+import java.util.Scanner;
 
 public class AddressBook {
 
@@ -9,11 +10,13 @@ public class AddressBook {
         contacts = new ArrayList<>();
     }
 
+    // Add a new contact
     public void addContact(ContactPerson contact) {
         contacts.add(contact);
         System.out.println("\nContact added successfully!");
     }
 
+    // Display all contacts
     public void displayContacts() {
 
         if (contacts.isEmpty()) {
@@ -24,5 +27,48 @@ public class AddressBook {
         for (ContactPerson contact : contacts) {
             contact.displayContact();
         }
+    }
+
+    // Edit an existing contact using person's name
+    public void editContact(String firstName, String lastName,
+                            Scanner scanner) {
+
+        for (ContactPerson contact : contacts) {
+
+            if (contact.getFirstName().equalsIgnoreCase(firstName)
+                    && contact.getLastName().equalsIgnoreCase(lastName)) {
+
+                System.out.println("\nContact found. Enter updated details.");
+
+                System.out.print("Enter New First Name: ");
+                contact.setFirstName(scanner.nextLine());
+
+                System.out.print("Enter New Last Name: ");
+                contact.setLastName(scanner.nextLine());
+
+                System.out.print("Enter New Address: ");
+                contact.setAddress(scanner.nextLine());
+
+                System.out.print("Enter New City: ");
+                contact.setCity(scanner.nextLine());
+
+                System.out.print("Enter New State: ");
+                contact.setState(scanner.nextLine());
+
+                System.out.print("Enter New ZIP: ");
+                contact.setZip(scanner.nextLine());
+
+                System.out.print("Enter New Phone Number: ");
+                contact.setPhoneNumber(scanner.nextLine());
+
+                System.out.print("Enter New Email: ");
+                contact.setEmail(scanner.nextLine());
+
+                System.out.println("\nContact updated successfully!");
+                return;
+            }
+        }
+
+        System.out.println("\nContact not found!");
     }
 }
