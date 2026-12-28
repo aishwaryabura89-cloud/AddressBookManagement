@@ -6,9 +6,71 @@ public class AddressBookMain {
     public static void main(String[] args) {
 
         Scanner scanner = new Scanner(System.in);
-        AddressBook addressBook = new AddressBook();
+        AddressBookSystem addressBookSystem = new AddressBookSystem();
 
         System.out.println("Welcome to Address Book Management System");
+
+        int choice = -1;
+
+        do {
+            System.out.println("\n----- Main Menu -----");
+            System.out.println("1. Create Address Book");
+            System.out.println("2. Select Address Book");
+            System.out.println("3. Display Address Books");
+            System.out.println("0. Exit");
+
+            System.out.print("Enter your choice: ");
+
+            try {
+                choice = Integer.parseInt(scanner.nextLine());
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid input! Please enter a number.");
+                continue;
+            }
+
+            switch (choice) {
+
+                case 1:
+                    System.out.print("Enter Address Book Name: ");
+                    String bookName = scanner.nextLine();
+
+                    addressBookSystem.addAddressBook(bookName);
+                    break;
+
+                case 2:
+                    System.out.print("Enter Address Book Name to Select: ");
+                    String selectedName = scanner.nextLine();
+
+                    AddressBook addressBook =
+                            addressBookSystem.getAddressBook(selectedName);
+
+                    if (addressBook == null) {
+                        System.out.println("Address Book not found!");
+                    } else {
+                        manageAddressBook(addressBook, scanner);
+                    }
+                    break;
+
+                case 3:
+                    addressBookSystem.displayAddressBooks();
+                    break;
+
+                case 0:
+                    System.out.println("Thank You!");
+                    break;
+
+                default:
+                    System.out.println("Invalid choice. Try again.");
+            }
+
+        } while (choice != 0);
+
+        scanner.close();
+    }
+
+    // Manage contacts inside the selected Address Book
+    public static void manageAddressBook(
+            AddressBook addressBook, Scanner scanner) {
 
         int choice = -1;
 
@@ -18,7 +80,7 @@ public class AddressBookMain {
             System.out.println("2. Edit Contact");
             System.out.println("3. Display Contacts");
             System.out.println("4. Delete Contact");
-            System.out.println("0. Exit");
+            System.out.println("0. Back to Main Menu");
 
             System.out.print("Enter your choice: ");
 
@@ -93,7 +155,7 @@ public class AddressBookMain {
                     break;
 
                 case 0:
-                    System.out.println("Thank You!");
+                    System.out.println("Returning to Main Menu...");
                     break;
 
                 default:
@@ -101,7 +163,5 @@ public class AddressBookMain {
             }
 
         } while (choice != 0);
-
-        scanner.close();
     }
 }
