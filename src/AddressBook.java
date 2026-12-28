@@ -1,5 +1,6 @@
 
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.Scanner;
 
 public class AddressBook {
@@ -10,7 +11,7 @@ public class AddressBook {
         contacts = new ArrayList<>();
     }
 
-    // Add a new contact
+    // UC1: Add a new contact
     public void addContact(ContactPerson contact) {
         contacts.add(contact);
         System.out.println("\nContact added successfully!");
@@ -29,7 +30,7 @@ public class AddressBook {
         }
     }
 
-    // Edit an existing contact using person's name
+    // UC2: Edit an existing contact using person's name
     public void editContact(String firstName, String lastName,
                             Scanner scanner) {
 
@@ -71,15 +72,21 @@ public class AddressBook {
 
         System.out.println("\nContact not found!");
     }
-    // Delete an existing contact using person's name
+
+    // UC3: Delete an existing contact using person's name
     public void deleteContact(String firstName, String lastName) {
 
-        for (ContactPerson contact : contacts) {
+        Iterator<ContactPerson> iterator = contacts.iterator();
+
+        while (iterator.hasNext()) {
+
+            ContactPerson contact = iterator.next();
 
             if (contact.getFirstName().equalsIgnoreCase(firstName)
                     && contact.getLastName().equalsIgnoreCase(lastName)) {
 
-                contacts.remove(contact);
+                iterator.remove();
+
                 System.out.println("\nContact deleted successfully!");
                 return;
             }
